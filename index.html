@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GANAMOS VIP - Calendario de Adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ganamos.css">
+  <style>
+
+.status { margin: 0 auto 12px; max-width: 420px; padding: 10px 14px; border-radius: 14px;
+  background: rgba(17,7,32,.75); border: 2px solid var(--gold); font-size: 15px; font-weight: 800; color: #fff; }
+.status small { display: block; font-size: 12px; font-weight: 700; color: var(--gold); margin-top: 2px; }
+.test-bar { margin: 0 auto 10px; max-width: 420px; padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800;
+  background: #b0124f; color: #fff; }
+.cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(420px, 94vw); margin: 0 auto 12px; }
+.door { position: relative; aspect-ratio: 1 / 1.08; border-radius: 14px; cursor: default; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(160deg, #6a1fb0, var(--violet-deep) 60%, var(--violet-darker));
+  border: 3px solid rgba(229,185,78,.55); box-shadow: 0 6px 14px rgba(0,0,0,.45); transition: transform .2s; }
+.door::before, .door::after { content: ''; position: absolute; background: rgba(229,185,78,.55); }
+.door::before { left: 50%; top: 0; bottom: 0; width: 7px; transform: translateX(-50%); }
+.door::after { top: 50%; left: 0; right: 0; height: 7px; transform: translateY(-50%); }
+.door .num { position: relative; z-index: 2; font-size: 28px; font-weight: 800; line-height: 1; color: #fff;
+  text-shadow: 0 2px 0 var(--ink), 0 0 10px rgba(0,0,0,.6); background: rgba(17,7,32,.55); padding: 2px 8px; border-radius: 10px; }
+.door .tag { position: relative; z-index: 2; font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  color: var(--gold-light); background: rgba(17,7,32,.65); padding: 1px 6px; border-radius: 6px; }
+.door.special { background: linear-gradient(160deg, #f3d27a, var(--gold) 55%, #9c7220); border-color: #fff6d6; }
+.door.special::before, .door.special::after { background: rgba(200,24,44,.85); }
+.door.big { grid-column: 1 / -1; aspect-ratio: auto; height: 96px; }
+.door.future { filter: saturate(.6) brightness(.8); }
+.door.future .num::after { content: ' 🔒'; font-size: 16px; }
+.door.today { cursor: pointer; border-color: #fff; animation: pulse 1s ease-in-out infinite alternate; }
+.door.today .tag { background: #c8182c; color: #fff; }
+@keyframes pulse { from { box-shadow: 0 0 6px rgba(229,185,78,.5); transform: scale(1); } to { box-shadow: 0 0 24px rgba(229,185,78,1); transform: scale(1.05); } }
+.door.missed { filter: grayscale(.7) brightness(.55); }
+.door.opened { background: radial-gradient(circle, #fff6d6, var(--gold) 70%); border-color: #fff; }
+.door.opened::before, .door.opened::after { display: none; }
+.door.opened .num { background: none; color: var(--night); text-shadow: none; font-size: 16px; }
+.door.opened .tag { background: var(--night); color: var(--gold-light); font-size: 14px; padding: 2px 6px; text-align: center; line-height: 1.1; }
+.door.shake { animation: shake .45s ease-in-out 2; }
+@keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-7deg) scale(1.08); } 75% { transform: rotate(7deg) scale(1.08); } }
+.legend { font-size: 13px; font-weight: 700; color: var(--chrome); margin: 4px 0; }
+.legend b { color: var(--gold-light); }
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.snow i { position: absolute; top: -20px; color: #fff; opacity: .7; font-style: normal; animation: snow linear infinite; }
+@keyframes snow { to { transform: translateY(110vh) rotate(360deg); } }
+.g-header, .g-stage { position: relative; z-index: 2; }
+.g-logo { margin-bottom: 0; }
+.xmas-dog { width: 110px; display: block; margin: 4px auto -4px; filter: drop-shadow(0 0 16px rgba(170,2,229,.8)); }
+
+
+/* ===== Estética VIP: negro y dorado ===== */
+:root { --violet-deep: #2a2010; --violet-darker: #0b0905; --violet-2: #5a4512; }
+body { background-color: #070604; }
+body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(229,185,78,.28), rgba(7,6,4,.55) 55%, rgba(7,6,4,.85)); }
+.vip-badge { display: inline-block; margin: 2px auto 4px; padding: 5px 16px; border-radius: 999px; font-weight: 800; font-size: 15px;
+  letter-spacing: 3px; color: #1a1206; background: linear-gradient(180deg, #fff2c4, var(--gold) 50%, var(--gold-dark));
+  border: 2px solid #fff6d6; box-shadow: 0 0 18px rgba(229,185,78,.7); position: relative; z-index: 2; }
+.g-title { filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 14px rgba(229,185,78,.6)); }
+.door { background: linear-gradient(160deg, #2b2b2b, #141414 60%, #050505); border-color: rgba(229,185,78,.8); }
+.status { background: rgba(10,8,4,.85); }
+.xmas-dog { filter: drop-shadow(0 0 16px rgba(229,185,78,.8)); }
+  </style>
+</head>
+<body>
+  <header class="g-header">
+    <img class="xmas-dog" src="perrito.png" alt="">
+    <img class="g-logo" src="logo-ganamos.png" alt="GANAMOS">
+    <div class="vip-badge">👑 GANAMOS VIP 👑</div>
+    <h1 class="g-title">Calendario de Adviento</h1>
+    <p class="g-sub">🎄 Exclusivo para jugadores VIP · del 15 al 31 de diciembre 🎁</p>
+  </header>
+  <main class="g-stage">
+    <div id="test-bar" class="test-bar" hidden></div>
+    <div class="status" id="status">Cargando...</div>
+    <div class="cal" id="cal"></div>
+    <p class="legend">Un regalo por día · <b>24, 25 y 31</b>: ⭐ del 30% al 70% en fichas reales</p>
+    <p class="legend">Días comunes: bonos de 50%, 100%, 150% y 200%</p>
+    <div class="snow" id="snow"></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="ganamos.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>
